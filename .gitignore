@@ -1,0 +1,10 @@
+# Go binaries
+*.exe
+*.test
+*.prof
+
+# Logs
+*.log
+
+# Metadata
+.DS_Store
