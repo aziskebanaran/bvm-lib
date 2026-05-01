@@ -1,6 +1,6 @@
 # 📚 BVM Library (Standard Core)
 
-BVM Library adalah kumpulan modul standar yang digunakan di seluruh ekosistem **BVM (Bitcoin Virtual Machine)**. Library ini menyediakan abstraksi untuk tipe data inti, kriptografi, dan kontrak pintar (Wasm SDK).
+BVM Library adalah kumpulan modul standar yang digunakan di seluruh ekosistem **BVM (BVM Virtual Machine)**. Library ini menyediakan abstraksi untuk tipe data inti, kriptografi, dan kontrak pintar (Wasm SDK).
 
 ## 🏗️ Struktur Modul
 * **core-types**: Definisi standar Blok dan Transaksi.
