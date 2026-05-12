@@ -58,15 +58,28 @@ type NodeStatus struct {
     InFlight         int64   `json:"in_flight"`
 }
 
+
 type WalletState struct {
     Address        string `json:"address"`
-    BalanceAtomic  uint64 `json:"balance_atomic"`  // Untuk perhitungan mesin (Satoshis)
-    BalanceDisplay string `json:"balance_display"` // Untuk mata Sultan (Contoh: "10.00000000")
-    Nonce          uint64 `json:"nonce"`           // Nomor urut transaksi berikutnya
-    Symbol         string `json:"symbol"`          // Selalu "BVM" untuk Core
-    Status         string `json:"status,omitempty"` // Status akun: "active", "frozen"
-}
+    // 🚩 TAMBAHKAN INI: Untuk mapping identitas ganda (BVM <-> ETH)
+    MappedAddress  string `json:"mapped_address,omitempty"` 
+    Username       string `json:"username,omitempty"`
 
+    BalanceAtomic  uint64 `json:"balance_atomic"`
+    BalanceDisplay string `json:"balance_display"`
+    Nonce          uint64 `json:"nonce"`
+    Symbol         string `json:"symbol"`
+    
+    // 🚩 TAMBAHKAN INI: Untuk statistik visual di Wallet
+    UTXOCount      int    `json:"utxo_count"`      // "5 Keping"
+    ActivityCount  int    `json:"activity_count"`  // "25 Transaksi"
+    
+    // 🚩 TAMBAHKAN INI: Untuk intelijen aktivitas terakhir
+    LastSeen       int64  `json:"last_seen"`       // "2026-05-09 01:43"
+    LastMemo       string `json:"last_memo"`       // "Sent via Wallet Mobile"
+    
+    Status         string `json:"status,omitempty"`
+}
 
 // WASMContract: Blueprint untuk aplikasi yang berjalan di atas BVM
 type WASMContract struct {

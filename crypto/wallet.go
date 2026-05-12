@@ -15,10 +15,12 @@ import (
 )
 
 type BVMWallet struct {
-	Mnemonic   string `json:"mnemonic,omitempty"`
-	PrivateKey string `json:"private_key"`
-	PublicKey  string `json:"public_key"`
-	Address    string `json:"address"`
+        Mnemonic     string `json:"mnemonic,omitempty"`
+        PrivateKey   string `json:"private_key"`
+        PublicKey    string `json:"public_key"`
+        Address      string `json:"address"`       // bvmf...
+        EthAddress   string `json:"eth_address"`   // 0x...
+        NexusAddress string `json:"nexus_address"` // nexus_...
 }
 
 // GenerateMnemonic: Membuat 12 kata rahasia (Offline)
@@ -46,15 +48,16 @@ func CreateFromMnemonic(mnemonic string, index int) (*BVMWallet, error) {
 	privBytes, _ := x509.MarshalECPrivateKey(privKey)
 	pubBytes, _ := x509.MarshalPKIXPublicKey(&privKey.PublicKey)
 
-	hash := sha256.Sum256(pubBytes)
-	address := fmt.Sprintf("bvmf%s", hex.EncodeToString(hash[:10]))
+        pubHex := hex.EncodeToString(pubBytes)
 
-	return &BVMWallet{
-		Mnemonic:   mnemonic,
-		PrivateKey: hex.EncodeToString(privBytes),
-		PublicKey:  hex.EncodeToString(pubBytes),
-		Address:    address,
-	}, nil
+        return &BVMWallet{
+                Mnemonic:     mnemonic,
+                PrivateKey:   hex.EncodeToString(privBytes),
+                PublicKey:    pubHex,
+                Address:      GenerateAddress(pubBytes),
+                EthAddress:   GenerateEthAddress(pubHex),
+                NexusAddress: GenerateNexusAddress(pubHex),
+        }, nil
 }
 
 // SignTransaction: Menandatangani transaksi dari core-types (Murni Matematika)
@@ -72,3 +75,4 @@ func (w *BVMWallet) SignTransaction(tx core_types.Transaction) (string, error) {
 
 	return hex.EncodeToString(sig), nil
 }
+
